@@ -1,0 +1,288 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: #242039;
+  background:
+    radial-gradient(#cbc7dd 1px, transparent 1px) 0 0/14px 14px,
+    #eeecf7;
+  font:
+    14px "DejaVu Sans Mono",
+    monospace;
+}
+main {
+  width: min(1150px, 94%);
+  margin: auto;
+  padding-bottom: 30px;
+}
+header,
+.hero,
+h2,
+.line,
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+header {
+  height: 68px;
+  letter-spacing: 1px;
+}
+header strong {
+  font-size: 17px;
+}
+section,
+dialog {
+  background: #fffcf4;
+  border: 2px solid;
+  border-radius: 10px;
+  box-shadow: 4px 4px #242039;
+  margin-bottom: 18px;
+  padding: 17px;
+}
+.hero {
+  position: relative;
+  overflow: hidden;
+  color: white;
+  border-color: #242039;
+  background: #393271;
+  min-height: 158px;
+  padding: 20px 30px;
+}
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+.hero > *:not(canvas) {
+  position: relative;
+  text-shadow: 2px 2px #241e48;
+}
+h1 {
+  font:
+    1000 clamp(36px, 6vw, 74px)/1 Arial,
+    sans-serif;
+  letter-spacing: -0.06em;
+  margin: 0 0 8px;
+  text-shadow: 4px 5px #241e48;
+}
+aside {
+  text-align: center;
+  background: #221d47ed;
+  border: 2px solid #beb4ff;
+  border-radius: 8px;
+  padding: 12px 22px;
+  color: #ffdc78;
+}
+aside strong {
+  display: block;
+  font-size: 32px;
+}
+aside span {
+  color: white;
+}
+button,
+input,
+select {
+  background: white;
+  border: 2px solid #242039;
+  color: inherit;
+  font: bold 14px monospace;
+  border-radius: 6px;
+  padding: 9px;
+  cursor: pointer;
+}
+button {
+  box-shadow: 2px 2px #242039;
+  background: #fff9eb;
+}
+button:hover:enabled {
+  background: #ffdb70;
+}
+button:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+.green {
+  background: #72edb1;
+}
+.controls {
+  align-items: end;
+  flex-wrap: wrap;
+}
+.controls > * {
+  flex: auto;
+}
+label {
+  font-weight: bold;
+  font-size: 13px;
+}
+select,
+input[type="number"] {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+}
+input[type="checkbox"] {
+  accent-color: #6246bd;
+  vertical-align: middle;
+  width: 17px;
+  height: 17px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 2.1fr 1fr;
+  gap: 18px;
+}
+.grid > div {
+  min-width: 0;
+}
+h2 {
+  font:
+    bold 19px Arial,
+    sans-serif;
+  margin: -17px -17px 14px;
+  border-bottom: 2px solid;
+  padding: 10px 16px;
+  background: #d9ceff;
+  border-radius: 9px 9px 0 0;
+}
+.grid > div + div section:nth-child(odd) h2 {
+  background: #ffdd85;
+}
+small,
+h2 button {
+  font: bold 13px monospace;
+}
+h2 button {
+  padding: 4px 10px;
+}
+.line {
+  justify-content: start;
+  font-weight: bold;
+  flex-wrap: wrap;
+}
+#timeline {
+  background: #25223c;
+  color: white;
+  border-radius: 6px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.track {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 4px 0;
+  font-size: 12px;
+}
+.track span {
+  width: 53px;
+  flex-shrink: 0;
+}
+.track i {
+  flex: 1;
+  background: #443e62;
+  text-align: center;
+  padding: 9px 0;
+  font-style: normal;
+  min-width: 0;
+}
+b.pid,
+#memory div {
+  color: #211d36;
+  border-radius: 4px;
+  font-weight: bold;
+  padding: 4px 6px;
+  display: inline-block;
+}
+.scroll {
+  overflow: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+  font-size: 13px;
+}
+td,
+th {
+  padding: 8px 5px;
+  border-bottom: 1px solid #dfdae0;
+}
+th,
+#frag {
+  font-size: 12px;
+  color: #635c78;
+}
+#memory {
+  display: flex;
+  background: repeating-linear-gradient(45deg, #dedcea 0 4px, #efedf7 4px 8px);
+  height: 44px;
+  position: relative;
+  margin-bottom: 10px;
+}
+#memory div {
+  position: absolute;
+  overflow: hidden;
+  padding: 0;
+  line-height: 44px;
+  text-align: center;
+  border-right: 1px solid;
+}
+#stats div,
+#board div {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+  padding: 5px 0;
+}
+#log {
+  max-height: 150px;
+  overflow: auto;
+  line-height: 1.8;
+}
+p {
+  line-height: 1.6;
+  margin-bottom: 4px;
+}
+dialog {
+  margin: auto;
+  max-width: min(500px, 92%);
+  color: inherit;
+}
+dialog::backdrop {
+  background: #242039aa;
+}
+dialog button,
+form input {
+  margin: 10px 0;
+}
+@media (max-width: 900px) {
+  .grid {
+    display: block;
+  }
+  header span {
+    display: none;
+  }
+  .hero {
+    padding: 14px;
+  }
+  .hero b {
+    font-size: 12px;
+  }
+  aside {
+    padding: 8px;
+  }
+  .track {
+    font-size: 10px;
+  }
+  header strong {
+    font-size: 13px;
+  }
+}
